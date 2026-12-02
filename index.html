@@ -129,6 +129,24 @@ section{padding:96px clamp(16px,4vw,48px);max-width:1200px;margin:0 auto}
 .meter{display:flex;gap:3px}
 .meter i{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);transform:skewX(-24deg)}
 
+.soft-skills{margin-top:28px}
+.soft-title{font:600 11px var(--font-mono);letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:12px}
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.soft-skill{position:relative;min-height:72px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;background:var(--panel-2);cursor:help;transition:background .2s,border-color .2s}
+.soft-skill:hover,.soft-skill:focus-visible{background:var(--neon);border-color:var(--bg)}
+.soft-skill:hover .soft-name,.soft-skill:focus-visible .soft-name{color:var(--bg)}
+.soft-name{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.03em;color:var(--text);max-width:100%}
+.soft-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.soft-lvl{font-family:var(--font-display);font-weight:600;font-size:12px;color:var(--cyan);white-space:nowrap;transition:color .2s}
+.soft-meter{display:flex;gap:3px;width:100%;margin-top:2px}
+.soft-meter i{flex:1;height:8px;border:1px solid var(--line);transform:skewX(-24deg);transition:background .2s,border-color .2s}
+.soft-meter i.on{background:var(--red);border-color:var(--red)}
+.soft-skill:hover .soft-lvl,.soft-skill:focus-visible .soft-lvl{color:var(--bg)}
+.soft-skill:hover .soft-meter i.on,.soft-skill:focus-visible .soft-meter i.on{background:var(--bg);border-color:var(--bg)}
+.soft-tip{display:block;width:auto;max-width:100%;padding:0;background:none;border:0;color:var(--text);font-size:11px;line-height:1.5;opacity:0;max-height:0;overflow:hidden;margin-top:0;overflow-wrap:anywhere;transition:max-height .25s ease,opacity .2s ease,margin-top .25s ease,color .2s}
+.soft-skill:hover .soft-tip,.soft-skill:focus-visible .soft-tip{max-height:120px;opacity:1;margin-top:6px;color:var(--bg)}
+@media(max-width:600px){.soft-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .proj-card{background:var(--panel-3);padding:24px;display:flex;flex-direction:column;gap:12px;transition:background .2s,color .2s}
 .proj-card:hover{background:var(--neon)}
@@ -178,7 +196,7 @@ footer .red{color:var(--red)}
 .hud.hot{border-color:var(--red);box-shadow:0 0 14px rgba(255,0,60,.5)}
 @media(max-width:700px){.hud{display:none}}
 @keyframes jitter{0%{translate:0}25%{translate:-2px 1px}50%{translate:2px -1px}75%{translate:-1px -1px}100%{translate:0}}
-.stat-box:hover,.proj-card:hover,.skill-box:hover{animation:jitter .22s steps(1)}
+.stat-box:hover,.proj-card:hover,.skill-box:hover,.soft-skill:hover,.soft-skill:focus-visible{animation:jitter .22s steps(1)}
 @keyframes rgb{0%,100%{text-shadow:none}25%{text-shadow:3px 0 var(--red),-3px 0 var(--cyan)}60%{text-shadow:-2px 0 var(--red),2px 0 var(--cyan)}}
 .sec-head h2:hover{animation:rgb .35s steps(1) 2}
 
@@ -274,7 +292,7 @@ footer .red{color:var(--red)}
 <section id="skills">
   <div class="sec-head">
     <div class="eyebrow">02 // Capacidades</div>
-    <h2>Stack &amp; <span>skills</span></h2>
+    <h2>Stack y <span>skills</span></h2>
   </div>
   <div class="skills-grid" id="skills-grid">
     <div class="skill-box bracket" data-name="CachyOS" data-lvl="9"></div>
@@ -289,6 +307,19 @@ footer .red{color:var(--red)}
     <div class="skill-box bracket" data-name="C++" data-lvl="6"></div>
     <div class="skill-box bracket" data-name="Rust" data-lvl="5"></div>
     <div class="skill-box bracket" data-name="CSS / diseño de UI" data-lvl="3"></div>
+  </div>
+  <div class="soft-skills">
+    <h3 class="soft-title">HABILIDADES PERSONALES</h3>
+    <div class="soft-grid" id="soft-skills-grid">
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-equipo" data-lvl="10"><span class="soft-name">Trabajo en equipo</span><span class="soft-tip" id="tip-equipo" role="tooltip">Colaboro y aporto ideas para alcanzar objetivos comunes.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-ambicion" data-lvl="10"><span class="soft-name">Ambición</span><span class="soft-tip" id="tip-ambicion" role="tooltip">Busco mejorar continuamente y asumir nuevos retos.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-liderazgo" data-lvl="9"><span class="soft-name">Liderazgo</span><span class="soft-tip" id="tip-liderazgo" role="tooltip">Guío y motivo al equipo para cumplir los objetivos.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-comunicacion" data-lvl="9"><span class="soft-name">Comunicación</span><span class="soft-tip" id="tip-comunicacion" role="tooltip">Explico ideas técnicas de forma clara y escucho activamente.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-adaptabilidad" data-lvl="9"><span class="soft-name">Adaptabilidad</span><span class="soft-tip" id="tip-adaptabilidad" role="tooltip">Me ajusto a cambios de requisitos, herramientas y prioridades.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-resolucion" data-lvl="8"><span class="soft-name">Resolución de problemas</span><span class="soft-tip" id="tip-resolucion" role="tooltip">Analizo causas y propongo soluciones prácticas y medibles.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-pensamiento" data-lvl="8"><span class="soft-name">Pensamiento crítico</span><span class="soft-tip" id="tip-pensamiento" role="tooltip">Evalúo opciones con criterio y baso decisiones en datos.</span></div>
+      <div class="soft-skill bracket" tabindex="0" aria-describedby="tip-curiosidad" data-lvl="8"><span class="soft-name">Curiosidad</span><span class="soft-tip" id="tip-curiosidad" role="tooltip">Aprendo tecnologías nuevas y exploro enfoques distintos.</span></div>
+    </div>
   </div>
 </section>
 
@@ -361,8 +392,8 @@ footer .red{color:var(--red)}
     <thead><tr><th>ÁREA</th><th>TECNOLOGÍAS</th></tr></thead>
     <tbody>
       <tr><td>Software / backend</td><td>Java, C# /.NET, Python, C, C++, Rust</td></tr>
-      <tr><td>Web / UI</td><td>JavaScript, CSS / diseño de UI</td></tr>
-      <tr><td>Datos</td><td>Bases de datos SQL</td></tr>
+      <tr><td>Web / UI</td><td>HTML, JavaScript, CSS</td></tr>
+      <tr><td>Datos</td><td>MySQL / PostgreSQL</td></tr>
       <tr><td>Entorno y herramientas</td><td>CachyOS, Windows, Git / GitHub</td></tr>
     </tbody>
   </table>
@@ -501,6 +532,28 @@ document.querySelectorAll('.skill-box').forEach(box=>{
   box._skillLvl = lvl;
 });
 
+document.querySelectorAll('.soft-skill').forEach(card=>{
+  const lvl = parseInt(card.dataset.lvl, 10) || 0;
+  const name = card.querySelector('.soft-name');
+  const top = document.createElement('div');
+  top.className = 'soft-top';
+  name.replaceWith(top);
+  const lvlEl = document.createElement('span');
+  lvlEl.className = 'soft-lvl';
+  lvlEl.setAttribute('aria-hidden', 'true');
+  lvlEl.textContent = lvl ? `${lvl}/10` : '--/10';
+  top.append(name, lvlEl);
+  const meter = document.createElement('div');
+  meter.className = 'soft-meter';
+  meter.setAttribute('aria-hidden', 'true');
+  for(let i=0;i<10;i++){
+    const seg = document.createElement('i');
+    if(i < lvl) seg.className = 'on';
+    meter.appendChild(seg);
+  }
+  top.after(meter);
+});
+
 /* ---------- scroll reveals ---------- */
 const reveal = (targets, opts = {}) => animate(targets, {
   opacity: [0, 1], translateY: [24, 0], duration: 700, ease: 'outExpo',
@@ -522,6 +575,12 @@ animate('.skill-box', {
     })
   })
 });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  animate('.soft-title, .soft-skill', {
+    opacity: [0, 1], translateY: [20, 0], delay: stagger(60), duration: 600, ease: 'outExpo',
+    autoplay: onScroll({ target: '#soft-skills-grid', enter: 'bottom-=60 top', once: true })
+  });
+}
 reveal('#proyectos .sec-head');
 reveal('.proj-card', { delay: stagger(100) });
 reveal('#contacto .sec-head, #contacto .terminal');
